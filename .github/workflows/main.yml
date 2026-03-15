@@ -1,0 +1,25 @@
+name: Pipeline Sistemas Distribuidos
+
+on: [push]
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Estágio 1 - Build
+        run: echo "Compilando..."
+
+  Test:
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Estágio 2 - Teste
+        run: echo "Testando..."
+
+  Deploy:
+    needs: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Estágio 3 - Deploy
+        run: echo "Publicando..."
